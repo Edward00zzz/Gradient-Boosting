@@ -1,0 +1,28 @@
+{
+  "saved_at_utc": "2026-12-02T06:26:19.190306+00:00",
+  "data_scope": "Main application tables only",
+  "full_training_rows": 307511,
+  "test_rows": 48744,
+  "feature_count": 124,
+  "selected_configuration": "L2 regularization",
+  "selected_parameters": {
+    "n_estimators": 300,
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "reg_lambda": 5.0,
+    "random_state": 42
+  },
+  "selected_cv_mean_auc": 0.7574177163429792,
+  "selected_cv_mean_ap": 0.24069908448138042,
+  "development_validation_auc": 0.7615399843191135,
+  "development_validation_ap": 0.251159835172359,
+  "evaluation_note": "CV scores were used for development and model selection. The validation subset was previously inspected. These are not independent final-test estimates. Validation metrics describe the training-subset model; the saved final model was refitted on all labeled rows. No Kaggle test score has been recorded.",
+  "python_version": "3.14.7",
+  "package_versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0"
+  }
+}

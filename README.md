@@ -4,7 +4,9 @@ A machine learning study of credit-risk prediction using the **Home Credit Defau
 
 The selected LightGBM configuration achieved **0.7574 mean five-fold development ROC-AUC** and **0.7615 ROC-AUC on a previously inspected validation subset**. A final model was refitted on all labeled applicants to generate 48,744 submission probabilities.
 
-> **Repository status:** This README documents the completed local analysis. The notebook and generated artifacts are pending upload. Results below are rounded from recorded notebook outputs; no Kaggle leaderboard score has been recorded.
+**Explore:** [Executed notebook](notebooks/Gradient_boosting.ipynb) · [Cell-by-cell project guide](PROJECT_GUIDE.md) · [HTML results export](reports/Gradient_Boosting_Output.html) · [Saved results and model](outputs/gradient_boosting)
+
+The notebook contains 27 labeled, executable code cells and no annotation-only cells. Download the HTML export and open it in a browser to view all saved tables and plots without installing Python. No Kaggle leaderboard score has been recorded.
 
 ## Data and scope
 
@@ -107,7 +109,7 @@ These findings explain model behavior, not causal effects.
 
 The selected configuration was refitted on all **307,511 labeled applicants**, producing probabilities for all **48,744 test applicants**. Checks confirmed ID alignment, finite probabilities in [0, 1], CSV round-trip consistency, and agreement between saved and reloaded model predictions.
 
-The local workflow generates:
+The following artifacts are included under [`outputs/gradient_boosting/`](outputs/gradient_boosting/):
 
 | Artifact | Contents |
 |---|---|
@@ -123,11 +125,43 @@ The model bundle does not contain executable feature-engineering functions; the 
 
 ## Reproduction
 
-The completed local workflow uses Python, JupyterLab, pandas, NumPy, scikit-learn, LightGBM, SHAP, Matplotlib, Seaborn, and joblib.
+The recorded execution environment is **Python 3.14.7 on Windows**. Direct dependencies are pinned in [requirements.txt](requirements.txt). The [full environment snapshot](environment-freeze.txt) also includes unused packages and Windows-specific dependencies; it is an environment record, not the recommended cross-platform installation list.
 
-Obtain `application_train.csv` and `application_test.csv` from Kaggle. The notebook expects them under `../data/raw/` relative to its working directory, and writes artifacts under `../outputs/gradient_boosting/`. Run the notebook in order from a fresh kernel; some transformations, particularly the employment-sentinel flag, require fresh raw data.
+From the repository root, create an environment and install the direct requirements:
 
-The executed notebook, environment specification, and result files will be added to make this repository reproducible. Raw competition data and local virtual environments are not part of the repository.
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Or on macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Then install dependencies and start JupyterLab from the notebook directory:
+
+```bash
+python -m pip install -r requirements.txt
+cd notebooks
+python -m jupyterlab
+```
+
+Obtain `application_train.csv` and `application_test.csv` from Kaggle and place them under `data/raw/` at the repository root. Open `Gradient_boosting.ipynb` using this environment's kernel, then restart the kernel and run all cells in order. Execution includes multiple CV fits and can take substantial time. Re-running the employment-anomaly transformation alone on already-cleaned data would overwrite its original flags; use a fresh sequential run.
+
+The notebook reads `../data/raw/` and writes `../outputs/gradient_boosting/` relative to its working directory. Cell 27 overwrites the generated files. The saved model requires the feature-engineering functions in Cells 23 and 26, the saved feature order, and training category mappings. Only load model bundles from sources you trust.
+
+To intentionally refresh dependency records from the active environment, run `python scripts/export_environment.py` from the repository root. This utility is separate from the analysis notebook and overwrites the two dependency files.
+
+Published code was checked for syntax and unchanged executable logic relative to the uploaded notebook. The 27-cell presentation retains saved outputs and original execution counters, with local output paths generalized. Publication did not rerun training or validate installation on other platforms. Original artifact metadata dates are retained; see [publication notes](reports/PUBLICATION_NOTES.md) for provenance.
+
+Raw competition data and virtual environments are not included.
 
 ## Limitations and further work
 
@@ -142,3 +176,4 @@ The executed notebook, environment specification, and result files will be added
 ## Conclusion
 
 LightGBM performed best among the model families tested. Missingness indicators strengthened the logistic regression baseline, while financial ratios and L2 regularization provided modest additional gains for LightGBM. The project emphasizes controlled comparisons, interpretable diagnostics, and clear separation between development metrics and final submission predictions.
+

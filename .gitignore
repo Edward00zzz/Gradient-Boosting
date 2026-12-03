@@ -1,0 +1,12 @@
+# Local datasets and environments
+/data/raw/*
+!/data/raw/README.md
+.venv/
+venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
